@@ -1,4 +1,4 @@
-/* 1. Reset & Base Styles */
+
 *,
 *::before,
 *::after {
@@ -16,14 +16,39 @@ body {
   background-color: #f4f7fb;
   color: #2c3540;
   line-height: 1.7;
+  overflow-x: hidden;
 }
 
-/* 2. Header & Top Navigation */
+
 .top {
   background-color: #173b69;
   color: #ffffff;
   padding: 24px 40px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+.icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.icon img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  display: block;
+}
+
+.title {
+  text-align: center;
+  font-weight: bold;
+  font-size: 30px;
+  line-height: 1.25;
+  margin-bottom: 18px;
 }
 
 .title {
@@ -54,7 +79,6 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-
 .navbar a:hover {
   background-color: #2a599b;
   color: #dbeafe;
@@ -62,25 +86,24 @@ body {
 
 
 .container {
-  display: flex;
-  align-items: flex-start;
-  max-width: 1280px;
+  max-width: 1360px;
   margin: 32px auto;
   padding: 0 24px;
-  gap: 28px;
 }
 
-
 .sidebar {
-  position: sticky;
-  top: 24px;
-  width: 250px;
-  flex-shrink: 0;
+  position: fixed;
+  top: 160px;
+  left: 20px;
+  width: 240px;
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+  z-index: 90;
   background-color: #ffffff;
   padding: 22px;
   border-radius: 8px;
   border-left: 4px solid #173b69;
-  box-shadow: 0 2px 8px rgba(23, 59, 105, 0.06);
+  box-shadow: 0 2px 8px rgba(23, 59, 105, 0.08);
 }
 
 .sidebar h3 {
@@ -114,15 +137,32 @@ body {
   color: #173b69;
   font-weight: bold;
 }
+#chapter1 p,
+#chapter2 p,
+#chapter3 p,
+#chapter4 p {
+  text-align: justify;
+}
 
 
 .main {
-  flex: 1;
-  min-width: 0; 
+  margin-left: 272px; 
   background-color: #ffffff;
   padding: 40px 48px;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(23, 59, 105, 0.06);
+}
+
+.main h2 {
+  font-size: 1.5rem;
+  color: #173b69;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.main section {
+  scroll-margin-top: 24px;
 }
 
 .main h3 {
@@ -130,13 +170,6 @@ body {
   margin-bottom: 10px;
   color: #173b69;
   font-size: 1.2rem;
-}
-
-.main > h3:first-child {
-  margin-top: 0;
-  font-size: 1.45rem;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #e2e8f0;
 }
 
 .main p {
@@ -153,30 +186,199 @@ body {
   color: #173b69;
 }
 
-.footer{
-  padding: 20px 40px;
-  background-color: #173b69;
-  color: #ffffff;
+/* Chapter Section & Headings */
+.main section {
+  margin-bottom: 28px;
+  scroll-margin-top: 24px;
+}
+
+.main h3 {
+  margin-top: 24px;
+  margin-bottom: 10px;
+  color: #173b69;
+  font-size: 1.25rem;
+}
+
+.main h4 {
+  margin-top: 18px;
+  margin-bottom: 10px;
+  color: #2a599b;
+  font-size: 1.05rem;
+  font-weight: bold;
 }
 
 
-@media (max-width: 768px) {
+.main p {
+  margin-bottom: 16px;
+  color: #2c3540;
+  text-align: justify;
+}
+
+
+.main ul {
+  margin-left: 24px;
+  margin-bottom: 16px;
+  color: #2c3540;
+  list-style-type: disc;
+}
+
+.main li {
+  margin-bottom: 10px;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+
+.main li strong {
+  color: #173b69;
+}
+
+
+.main ul ul {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  margin-left: 22px;
+  padding: 10px 16px 10px 30px;
+  background-color: #f4f7fb;
+  border-left: 3px solid #2a599b;
+  border-radius: 6px;
+  list-style-type: circle;
+}
+
+.main ul ul li {
+  margin-bottom: 4px;
+  color: #334155;
+  text-align: left;
+}
+
+.main ul ul li:last-child {
+  margin-bottom: 0;
+}
+
+#p2-ch2 {
+  margin-bottom: 28px;
+  scroll-margin-top: 24px;
+}
+
+#p2-ch2 h3 {
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+#p2-ch2 table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  margin-bottom: 18px;
+  background-color: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#p2-ch2 th,
+#p2-ch2 td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+  color: #2c3540;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+#p2-ch2 th {
+  background-color: #173b69;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+#p2-ch2 td:first-child {
+  width: 30%;
+  white-space: nowrap;
+}
+
+#p2-ch2 td strong {
+  color: #173b69;
+}
+
+#p2-ch2 tbody tr:nth-child(even) td {
+  background-color: #f4f7fb;
+}
+
+#p2-ch2 tbody tr:hover td {
+  background-color: #eaf1fa;
+}
+
+
+.video-card {
+  margin-top: 16px;
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  background-color: #f4f7fb;
+  border: 1px solid #d9e2ec;
+  border-left: 4px solid #2a599b;
+  border-radius: 8px;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  margin: 12px 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #173b69;
+}
+
+.video-embed iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.main ul.reference-list {
+  list-style-type: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.main ul.reference-list li {
+  padding-left: 32px;
+  text-indent: -32px;
+  margin-bottom: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  padding: 20px 40px;
+  background-color: #173b69;
+  color: #ffffff;
+  text-align: center;
+}
+
+
+@media (max-width: 850px) {
   .container {
-    flex-direction: column;
     margin: 20px auto;
     padding: 0 16px;
-    gap: 20px;
   }
 
   .sidebar {
     position: static;
     width: 100%;
+    max-height: none;
+    margin-bottom: 20px;
     padding: 18px;
   }
 
   .main {
-    width: 100%;
-    padding: 28px 20px;
+    margin-left: 0;
+    padding: 28px 22px;
   }
 }
 
@@ -199,36 +401,8 @@ body {
     padding: 6px 12px;
     font-size: 0.85rem;
   }
-}
-
-.sidebar {
-  position: fixed;
-  top: 160px;
-  left: 20px;
-  width: 240px;
-  max-height: calc(100vh - 180px);
-  overflow-y: auto;
-  z-index: 90;
-}
-
-.main {
-  margin-left: 290px; 
-  margin-right: 24px;
-  max-width: none;
-  padding: 40px;
-}
-
-
-@media (max-width: 850px) {
-  .sidebar {
-    position: static;
-    width: auto;
-    max-height: none;
-    margin: 20px;
-  }
 
   .main {
-    margin: 20px;
-    padding: 24px 20px;
+    padding: 24px 18px;
   }
 }
