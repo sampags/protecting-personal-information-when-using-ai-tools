@@ -1,4 +1,4 @@
-
+/* Reset & Base Styles */
 *,
 *::before,
 *::after {
@@ -19,14 +19,13 @@ body {
   overflow-x: hidden;
 }
 
-
+/* Header */
 .top {
   background-color: #173b69;
   color: #ffffff;
   padding: 24px 40px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
-
 
 .icon {
   display: flex;
@@ -50,15 +49,7 @@ body {
   line-height: 1.25;
   margin-bottom: 18px;
 }
-
-.title {
-  text-align: center;
-  font-weight: bold;
-  font-size: 30px;
-  line-height: 1.25;
-  margin-bottom: 18px;
-}
-
+/* NavBar*/
 .navbar ul {
   list-style: none;
   display: flex;
@@ -84,7 +75,7 @@ body {
   color: #dbeafe;
 }
 
-
+/* This is the side bar*/
 .container {
   max-width: 1360px;
   margin: 32px auto;
@@ -137,16 +128,10 @@ body {
   color: #173b69;
   font-weight: bold;
 }
-#chapter1 p,
-#chapter2 p,
-#chapter3 p,
-#chapter4 p {
-  text-align: justify;
-}
 
-
+/* Main classes*/
 .main {
-  margin-left: 272px; 
+  margin-left: 272px;
   background-color: #ffffff;
   padding: 40px 48px;
   border-radius: 8px;
@@ -161,32 +146,6 @@ body {
   border-bottom: 2px solid #e2e8f0;
 }
 
-.main section {
-  scroll-margin-top: 24px;
-}
-
-.main h3 {
-  margin-top: 24px;
-  margin-bottom: 10px;
-  color: #173b69;
-  font-size: 1.2rem;
-}
-
-.main p {
-  margin-bottom: 16px;
-  text-align: left;
-}
-
-.main a {
-  color: #2a599b;
-  text-decoration: underline;
-}
-
-.main a:hover {
-  color: #173b69;
-}
-
-/* Chapter Section & Headings */
 .main section {
   margin-bottom: 28px;
   scroll-margin-top: 24px;
@@ -207,19 +166,35 @@ body {
   font-weight: bold;
 }
 
-
 .main p {
   margin-bottom: 16px;
   color: #2c3540;
   text-align: justify;
 }
 
+.main a {
+  color: #2a599b;
+  text-decoration: underline;
+}
 
+.main a:hover {
+  color: #173b69;
+}
+
+/* Lists */
+.main ol,
 .main ul {
   margin-left: 24px;
   margin-bottom: 16px;
   color: #2c3540;
+}
+
+.main ul {
   list-style-type: disc;
+}
+
+.main ol {
+  list-style-type: decimal;
 }
 
 .main li {
@@ -228,13 +203,12 @@ body {
   text-align: justify;
 }
 
-
 .main li strong {
   color: #173b69;
 }
 
-
-.main ul ul {
+.main ul ul,
+.main ol ul {
   margin-top: 8px;
   margin-bottom: 8px;
   margin-left: 22px;
@@ -245,26 +219,24 @@ body {
   list-style-type: circle;
 }
 
-.main ul ul li {
+.main ul ul li,
+.main ol ul li {
   margin-bottom: 4px;
   color: #334155;
   text-align: left;
 }
 
-.main ul ul li:last-child {
+.main ul ul li:last-child,
+.main ol ul li:last-child {
   margin-bottom: 0;
 }
 
-#p2-ch2 {
-  margin-bottom: 28px;
-  scroll-margin-top: 24px;
-}
-
+/* Page 2, Chapter 2 */
 #p2-ch2 h3 {
   padding-bottom: 6px;
   border-bottom: 1px solid #e2e8f0;
 }
-
+  /* Tables for Page 2, Chapter 2 */
 #p2-ch2 table {
   width: 100%;
   border-collapse: collapse;
@@ -310,7 +282,7 @@ body {
   background-color: #eaf1fa;
 }
 
-
+/* Video Embeds & Reference List */
 .video-card {
   margin-top: 16px;
   margin-bottom: 24px;
@@ -354,6 +326,7 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* Footer */
 .footer {
   padding: 20px 40px;
   background-color: #173b69;
@@ -361,7 +334,7 @@ body {
   text-align: center;
 }
 
-
+/* Responsive Breakpoints */
 @media (max-width: 850px) {
   .container {
     margin: 20px auto;
@@ -404,5 +377,20 @@ body {
 
   .main {
     padding: 24px 18px;
+  }
+
+  #p2-ch2 p {
+    text-align: left;
+  }
+
+  #p2-ch2 th,
+  #p2-ch2 td {
+    padding: 9px 10px;
+    font-size: 0.9rem;
+  }
+
+  #p2-ch2 td:first-child {
+    width: auto;
+    white-space: normal;
   }
 }
